@@ -3,39 +3,68 @@ import facebookIcon from "../assets/icons/facebook.svg";
 import googleIcon from "../assets/icons/google.svg";
 import appleIcon from "../assets/icons/apple.svg";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 
 function Login() {
     const navigate = useNavigate();
+    const [isRegister, setIsRegister] = useState(false);
     return (
         <div className="login-container">
         <div className="login-card">
 
             {/* Header */}
             <div className="login-header">
-            <h2>¡Inicia sesión!</h2>
+            <h2>{isRegister ? "¡Regístrate!" : "¡Inicia sesión!"}</h2>
             </div>
 
             {/* Tabs */}
-            <div className="login-tabs">
-            <button className="active">Iniciar sesión</button>
-            <button>Registrarse</button>
-            </div>
+        <div className="login-tabs">
+            <button 
+                className={!isRegister ? "active" : ""}
+                onClick={() => setIsRegister(false)}
+            >
+                Iniciar sesión
+            </button>
+
+            <button 
+                className={isRegister ? "active" : ""}
+                onClick={() => setIsRegister(true)}
+            >
+                Registrarse
+            </button>
+        </div>
 
             {/* Inputs */}
             <div className="login-form">
-            <input type="email" placeholder="Correo electrónico" />
-            
+            {isRegister && (
+                <input type="text" placeholder="Nombre completo" />
+            )}
+
+            <input type="email" placeholder="Correo electrón    ico" />
+
             <div className="password-container">
                 <input type="password" placeholder="Contraseña" />
                 <span className="eye">👁</span>
             </div>
 
-            <p className="forgot">¿Olvidaste tu contraseña?</p>
+            {isRegister && (
+                <div className="password-container">
+                    <input type="password" placeholder="Confirmar contraseña" />
+                    <span className="eye">👁</span>
+                </div>
+            )}
 
-            <button className="btn-login" onClick={() => navigate("/home2")}>
-                Ingresar
-            </button>
+            {!isRegister && (
+                <p className="forgot">¿Olvidaste tu contraseña?</p>
+            )}
+
+            <button 
+                className="btn-login"
+                onClick={() => !isRegister && navigate("/home2")}
+            >
+                {isRegister ? "Registrar" : "Ingresar"}
+            </button>   
             </div>
 
             {/* Divider */}
@@ -70,3 +99,4 @@ function Login() {
     }
 
 export default Login;
+
